@@ -4,8 +4,8 @@
 class CardanoUp < Formula
   desc "Command-line utility for managing Cardano services for local development"
   homepage "https://github.com/blinklabs-io/cardano-up"
-  url "https://github.com/blinklabs-io/cardano-up/archive/refs/tags/v0.18.0.tar.gz"
-  sha256 "97953d7b323261604aa2031008b5a76c84e00bded5f95153a4aebe85e3af822f"
+  url "https://github.com/blinklabs-io/cardano-up/archive/refs/tags/v0.19.0.tar.gz"
+  sha256 "60882dbea2256d89e346320f1348ae6c7ee7b297545484df6c0700a66ecb5172"
   license "Apache-2.0"
 
   depends_on "go" => :build
@@ -15,7 +15,7 @@ class CardanoUp < Formula
     ldflags = %W[
       -s -w
       -X github.com/blinklabs-io/cardano-up/internal/version.Version=v#{version}
-      -X github.com/blinklabs-io/cardano-up/internal/version.CommitHash=fd101ee
+      -X github.com/blinklabs-io/cardano-up/internal/version.CommitHash=c33b8ea
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/cardano-up"
   end
