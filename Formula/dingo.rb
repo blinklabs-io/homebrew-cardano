@@ -4,8 +4,8 @@
 class Dingo < Formula
   desc "Cardano data node built in Go"
   homepage "https://github.com/blinklabs-io/dingo"
-  url "https://github.com/blinklabs-io/dingo/archive/refs/tags/v0.94.2.tar.gz"
-  sha256 "daf7b31a5e95c4e11d24b5fee05694eaa3896b20e21f3f1c69d7f0adfd83369d"
+  url "https://github.com/blinklabs-io/dingo/archive/refs/tags/v0.95.0.tar.gz"
+  sha256 "b7563bfbe3f11312e6a2a2b6bffed3cdf6adffef170df76e9f6ffe74bbae3e2c"
   license "Apache-2.0"
 
   depends_on "go" => :build
@@ -20,7 +20,7 @@ class Dingo < Formula
     ldflags = %W[
       -s -w
       -X github.com/blinklabs-io/dingo/internal/version.Version=v#{version}
-      -X github.com/blinklabs-io/dingo/internal/version.CommitHash=ea9a4b2
+      -X github.com/blinklabs-io/dingo/internal/version.CommitHash=156d4ac
     ]
     system "go", "build", *std_go_args(ldflags:, tags: "dingo_extra_plugins"), "./cmd/dingo"
   end
